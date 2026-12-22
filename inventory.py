@@ -56,12 +56,37 @@ def view_items():
         )
 
 
+def search_item():
+    print("\n=== SEARCH ITEM ===")
+
+    search_name = input("Enter item name to search: ").strip()
+
+    if search_name == "":
+        print("Please enter an item name!")
+        return
+
+    found = False
+
+    for item in inventory:
+        if search_name.lower() in item["name"].lower():
+            print(
+                f"Found: {item['name']} - "
+                f"Price: {item['price']:.2f} - "
+                f"Stock: {item['quantity']}"
+            )
+            found = True
+
+    if not found:
+        print("Item not found.")
+
+
 def main():
     while True:
         print("\n=== STORE INVENTORY SYSTEM ===")
         print("1. Add New Item")
         print("2. View All Items")
-        print("3. Exit")
+        print("3. Search Item by Name")
+        print("4. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -70,6 +95,8 @@ def main():
         elif choice == "2":
             view_items()
         elif choice == "3":
+            search_item()
+        elif choice == "4":
             print("Goodbye!")
             break
         else:
